@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Optimizar Imágenes MurciaGram (ImageMagick)",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "windows": {
+        "command": "New-Item -ItemType Directory -Force -Path assets/img | Out-Null; Get-ChildItem assets/raw/*.jpg | ForEach-Object { $name = $_.BaseName; magick $_.FullName -resize 400x -strip -quality 80 \"assets/img/$name-mobile.jpg\"; magick $_.FullName -resize 1000x -strip -quality 85 \"assets/img/$name-desktop.jpg\" }"
+      },
+      "linux": {
+        "command": "mkdir -p assets/img && for f in assets/raw/*.jpg; do base=$(basename \"$f\" .jpg); magick \"$f\" -resize 400x -strip -quality 80 \"assets/img/${base}-mobile.jpg\"; magick \"$f\" -resize 1000x -strip -quality 85 \"assets/img/${base}-desktop.jpg\"; done"
+      },
+      "osx": {
+        "command": "mkdir -p assets/img && for f in assets/raw/*.jpg; do base=$(basename \"$f\" .jpg); magick \"$f\" -resize 400x -strip -quality 80 \"assets/img/${base}-mobile.jpg\"; magick \"$f\" -resize 1000x -strip -quality 85 \"assets/img/${base}-desktop.jpg\"; done"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

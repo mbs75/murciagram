@@ -1,0 +1,489 @@
+
+:root {
+  /* Rojo Carmesí / Rojo Cartagena (Pantone 202 C) */
+  --carm-rojo: #8C1D30;
+  --carm-rojo-oscuro: #691423;
+  --carm-rojo-suave: #FDF2F4;
+  /* Dorado heráldico del escudo */
+  --carm-oro: #C5A059;
+  /* Neutros institucionales */
+  --bg-page: #F7F5F5;
+  --bg-card: #FFFFFF;
+  --text-main: #222222;
+  --text-muted: #595959;
+  --border-subtle: #E3DCDF;
+  --shadow-card: 0 4px 14px rgba(140, 29, 48, 0.08);
+  --shadow-hover: 0 14px 28px rgba(140, 29, 48, 0.20);
+  /* Curva Bézier personalizada para microinteracciones */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 14px;
+}
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.site-header {
+  background-color: var(--carm-rojo);
+  color: #FFFFFF;
+  padding: 1rem 1.25rem;
+  border-bottom: 4px solid var(--carm-oro);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand h1 {
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand p {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.main-nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.25s var(--ease-smooth);
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible,
+.main-nav a[aria-current="page"] {
+  border-bottom-color: var(--carm-oro);
+  outline: none;
+}
+
+
+.sidebar {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem 1.25rem;
+}
+
+.sidebar h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--carm-rojo);
+  margin-bottom: 0.6rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sidebar a {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
+}
+
+.sidebar a:hover,
+.sidebar a:focus-visible {
+  background-color: var(--carm-rojo);
+  color: #FFFFFF;
+  border-color: var(--carm-rojo);
+  outline: none;
+}
+
+.institutional-note {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.institutional-note h3 {
+  font-size: 0.85rem;
+  color: var(--carm-rojo);
+  margin-bottom: 0.25rem;
+}
+
+
+.gallery {
+  flex: 1;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.38s var(--ease-smooth),
+    box-shadow 0.38s var(--ease-smooth),
+    border-color 0.3s var(--ease-smooth),
+    background-color 0.3s var(--ease-smooth);
+}
+
+
+.card:hover,
+.card:focus-within {
+  transform: scale(1.025);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--carm-rojo);
+  outline: none;
+}
+
+.card-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: #1A1A1A;
+}
+
+.card-media picture,
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.45s var(--ease-smooth),
+    filter 0.35s var(--ease-smooth);
+}
+
+
+.card:hover .card-media img,
+.card:focus-within .card-media img {
+  filter: brightness(0.55);
+  transform: scale(1.06);
+}
+
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(to top, rgba(20, 5, 8, 0.85) 0%, rgba(20, 5, 8, 0.25) 60%, transparent 100%);
+  color: #FFFFFF;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s var(--ease-smooth),
+    transform 0.35s var(--ease-smooth);
+}
+
+
+.card:hover .card-overlay,
+.card:focus-within .card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.overlay-desc {
+  font-size: 0.92rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.overlay-actions {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--carm-rojo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.25s var(--ease-smooth),
+    background-color 0.25s var(--ease-smooth),
+    color 0.25s var(--ease-smooth);
+}
+
+.btn-icon svg {
+  fill: currentColor;
+}
+
+.btn-icon:hover,
+.btn-icon:focus-visible {
+  transform: scale(1.12);
+  background-color: var(--carm-rojo);
+  color: #FFFFFF;
+  outline: 2px solid var(--carm-oro);
+}
+
+/* Corazón vacío por defecto (trazo rojo) */
+.btn-like svg {
+  fill: none;
+  stroke: var(--carm-rojo);
+  stroke-width: 2;
+}
+
+.btn-like:hover svg {
+  stroke: #FFFFFF;
+}
+
+
+.like-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+
+.like-toggle:checked + .btn-like {
+  background-color: var(--carm-rojo);
+  color: #FFFFFF;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 3px var(--carm-oro);
+}
+
+.like-toggle:checked + .btn-like svg {
+  fill: var(--carm-oro);
+  stroke: var(--carm-oro);
+}
+
+
+.card:has(.like-toggle:checked) {
+  border: 2px solid var(--carm-oro);
+  background-color: var(--carm-rojo-suave);
+  box-shadow: 0 10px 24px rgba(140, 29, 48, 0.22);
+}
+
+
+.card:has(.like-toggle:checked) .badge {
+  background-color: var(--carm-rojo);
+  color: #FFFFFF;
+}
+
+
+.card-footer {
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-footer h2 {
+  font-size: 1.05rem;
+  color: var(--carm-rojo-oscuro);
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background-color: var(--carm-rojo-suave);
+  color: var(--carm-rojo);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+
+.site-footer {
+  background-color: #2B2123;
+  color: #EFEFEF;
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.85rem;
+  border-top: 3px solid var(--carm-oro);
+}
+
+
+.card--liked {
+  order: -1; /* JS aplicará esta clase para subir la tarjeta al primer lugar */
+  border: 2px solid var(--carm-oro);
+  background-color: var(--carm-rojo-suave);
+}
+
+.btn-like.is-active {
+  background-color: var(--carm-rojo);
+}
+
+.btn-like.is-active svg {
+  fill: var(--carm-oro);
+  stroke: var(--carm-oro);
+}
+
+
+@media (width >= 600px) and (width <= 800px) {
+  .site-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+
+@media (width > 800px) {
+  body {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header header"
+      "aside  main"
+      "footer footer";
+  }
+
+  .site-header {
+    grid-area: header;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+
+  .sidebar {
+    grid-area: aside;
+    border-bottom: none;
+    border-right: 1px solid var(--border-subtle);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .sidebar ul {
+    flex-direction: column;
+  }
+
+  .sidebar a {
+    display: block;
+    border-radius: 8px;
+  }
+
+  .gallery {
+    grid-area: main;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+
+  .card {
+    
+    flex: 1 1 280px;
+    max-width: 420px;
+  }
+
+  .site-footer {
+    grid-area: footer;
+  }
+}
+
+
+@media print {
+  * {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  
+  .sidebar,
+  .main-nav,
+  .overlay-actions {
+    display: none !important;
+  }
+
+  body {
+    display: block;
+    font-size: 11pt;
+  }
+
+  .site-header {
+    border-bottom: 2px solid #000000;
+    padding: 0 0 0.5rem 0;
+    margin-bottom: 1rem;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .card {
+    border: 1px solid #999999;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  
+  .card-overlay {
+    position: static;
+    opacity: 1;
+    transform: none;
+    padding: 0.5rem 1rem 0;
+  }
+}

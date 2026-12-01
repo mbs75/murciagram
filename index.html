@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  
+  <title>MurciaGram | Descubre los municipios de la Región de Murcia</title>
+  <meta name="description" content="MurciaGram es el escaparate visual oficial de la Consejería de Turismo para descubrir el patrimonio histórico, natural y gastronómico de la Región de Murcia.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="mbs75 - 2º DAW">
+
+ 
+  <meta property="og:title" content="MurciaGram – El Pinterest de la Región de Murcia">
+  <meta property="og:description" content="Explora en imágenes los rincones, costas, castillos y gastronomía de los municipios murcianos.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://mbs75.github.io/murciagram/">
+  <meta property="og:image" content="https://mbs75.github.io/murciagram/assets/img/cartagena-desktop.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/logo-carm.png">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <section class="brand" aria-label="Identidad de MurciaGram">
+      <img
+        class="brand-logo"
+        src="assets/img/logo-carm-2.png"
+        alt="Logotipo oficial de la Región de Murcia"
+        height="48"
+      >
+      <hgroup>
+        <h1>MurciaGram</h1>
+        <p>Consejería de Turismo · Región de Murcia</p>
+      </hgroup>
+    </section>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#galeria" aria-current="page">Explorar</a></li>
+        <li><a href="#patrimonio">Patrimonio</a></li>
+        <li><a href="#costa">Costa Cálida</a></li>
+        <li><a href="#gastronomia">Gastronomía</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  
+  <aside class="sidebar" aria-label="Filtros por comarca y temática">
+    <h2>Comarcas</h2>
+    <nav aria-label="Filtro por comarcas">
+      <ul>
+        <li><a href="#galeria">Todos los municipios</a></li>
+        <li><a href="#card-cartagena">Campo de Cartagena</a></li>
+        <li><a href="#card-lorca">Alto Guadalentín</a></li>
+        <li><a href="#card-caravaca">Noroeste</a></li>
+        <li><a href="#card-murcia">Huerta de Murcia</a></li>
+        <li><a href="#card-aguilas">Costa Cálida</a></li>
+        <li><a href="#card-bullas">Río Mula y Noroeste</a></li>
+      </ul>
+    </nav>
+
+    <section class="institutional-note">
+      <h3>Turismo Región de Murcia</h3>
+      <p>Haz clic en el corazón de cualquier destino para destacarlo como favorito.</p>
+    </section>
+  </aside>
+
+ 
+  <main id="galeria" class="gallery" aria-label="Galería visual de municipios de la Región de Murcia">
+
+
+    <article id="card-cartagena" class="card" data-municipio="cartagena" tabindex="0">
+      <figure class="card-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/cartagena-mobile.jpg">
+          <img src="assets/img/cartagena-desktop.jpg" alt="Teatro Romano y puerto histórico de Cartagena" loading="lazy" width="1000" height="750">
+        </picture>
+
+        <figcaption class="card-overlay">
+          <p class="overlay-desc">
+            Ciudad trimilenaria famosa por su Teatro Romano, su arquitectura modernista y su puerto natural mediterráneo.
+          </p>
+          <menu class="overlay-actions">
+            <li>
+              <input type="checkbox" id="like-cartagena" class="like-toggle" aria-label="Marcar Cartagena como Me gusta">
+              <label for="like-cartagena" class="btn-icon btn-like" title="Me gusta" data-action="like">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </label>
+            </li>
+            <li>
+              <a href="https://www.cartagena.es" target="_blank" rel="noopener noreferrer" class="btn-icon btn-external" title="Web oficial de Cartagena" aria-label="Visitar web oficial de Cartagena">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                </svg>
+              </a>
+            </li>
+          </menu>
+        </figcaption>
+      </figure>
+
+      <header class="card-footer">
+        <h2>Cartagena</h2>
+        <span class="badge">Patrimonio &amp; Costa</span>
+      </header>
+    </article>
+
+    
+    <article id="card-lorca" class="card" data-municipio="lorca" tabindex="0">
+      <figure class="card-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/lorca-mobile.jpg">
+          <img src="assets/img/lorca-desktop.jpg" alt="Castillo de Lorca y casco barroco" loading="lazy" width="1000" height="750">
+        </picture>
+
+        <figcaption class="card-overlay">
+          <p class="overlay-desc">
+            La Ciudad del Sol destaca por su imponente fortaleza medieval, su conjunto barroco y sus bordados de Semana Santa.
+          </p>
+          <menu class="overlay-actions">
+            <li>
+              <input type="checkbox" id="like-lorca" class="like-toggle" aria-label="Marcar Lorca como Me gusta">
+              <label for="like-lorca" class="btn-icon btn-like" title="Me gusta" data-action="like">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </label>
+            </li>
+            <li>
+              <a href="https://www.lorca.es" target="_blank" rel="noopener noreferrer" class="btn-icon btn-external" title="Web oficial de Lorca" aria-label="Visitar web oficial de Lorca">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                </svg>
+              </a>
+            </li>
+          </menu>
+        </figcaption>
+      </figure>
+
+      <header class="card-footer">
+        <h2>Lorca</h2>
+        <span class="badge">Historia &amp; Barroco</span>
+      </header>
+    </article>
+
+    
+    <article id="card-caravaca" class="card" data-municipio="caravaca" tabindex="0">
+      <figure class="card-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/caravaca-mobile.jpg">
+          <img src="assets/img/caravaca-desktop.jpg" alt="Basílica de la Vera Cruz en Caravaca" loading="lazy" width="1000" height="750">
+        </picture>
+
+        <figcaption class="card-overlay">
+          <p class="overlay-desc">
+            Ciudad Santa en el Noroeste murciano, coronada por el Santuario de la Vera Cruz y rodeada por las Fuentes del Marqués.
+          </p>
+          <menu class="overlay-actions">
+            <li>
+              <input type="checkbox" id="like-caravaca" class="like-toggle" aria-label="Marcar Caravaca de la Cruz como Me gusta">
+              <label for="like-caravaca" class="btn-icon btn-like" title="Me gusta" data-action="like">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </label>
+            </li>
+            <li>
+              <a href="https://www.caravaca.org" target="_blank" rel="noopener noreferrer" class="btn-icon btn-external" title="Web oficial de Caravaca de la Cruz" aria-label="Visitar web oficial de Caravaca de la Cruz">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                </svg>
+              </a>
+            </li>
+          </menu>
+        </figcaption>
+      </figure>
+
+      <header class="card-footer">
+        <h2>Caravaca de la Cruz</h2>
+        <span class="badge">Naturaleza &amp; Jubileo</span>
+      </header>
+    </article>
+
+   
+    <article id="card-murcia" class="card" data-municipio="murcia" tabindex="0">
+      <figure class="card-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/murcia-mobile.jpg">
+          <img src="assets/img/murcia-desktop.jpg" alt="Fachada barroca de la Catedral de Murcia" loading="lazy" width="1000" height="750">
+        </picture>
+
+        <figcaption class="card-overlay">
+          <p class="overlay-desc">
+            Capital de la huerta, vibrante por sus plazas soleadas, la fachada de su Catedral y una gastronomía incomparable.
+          </p>
+          <menu class="overlay-actions">
+            <li>
+              <input type="checkbox" id="like-murcia" class="like-toggle" aria-label="Marcar Murcia como Me gusta">
+              <label for="like-murcia" class="btn-icon btn-like" title="Me gusta" data-action="like">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </label>
+            </li>
+            <li>
+              <a href="https://www.murcia.es" target="_blank" rel="noopener noreferrer" class="btn-icon btn-external" title="Web oficial de Murcia" aria-label="Visitar web oficial de Murcia">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                </svg>
+              </a>
+            </li>
+          </menu>
+        </figcaption>
+      </figure>
+
+      <header class="card-footer">
+        <h2>Murcia</h2>
+        <span class="badge">Gastronomía &amp; Cultura</span>
+      </header>
+    </article>
+
+    
+    <article id="card-aguilas" class="card" data-municipio="aguilas" tabindex="0">
+      <figure class="card-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/aguilas-mobile.jpg">
+          <img src="assets/img/aguilas-desktop.jpg" alt="Castillo de San Juan y bahía de Águilas" loading="lazy" width="1000" height="750">
+        </picture>
+
+        <figcaption class="card-overlay">
+          <p class="overlay-desc">
+            Más de 28 kilómetros de playas y calas vírgenes en la Costa Cálida, vigiladas por el Castillo de San Juan de las Águilas.
+          </p>
+          <menu class="overlay-actions">
+            <li>
+              <input type="checkbox" id="like-aguilas" class="like-toggle" aria-label="Marcar Águilas como Me gusta">
+              <label for="like-aguilas" class="btn-icon btn-like" title="Me gusta" data-action="like">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </label>
+            </li>
+            <li>
+              <a href="https://www.ayuntamientodeaguilas.org" target="_blank" rel="noopener noreferrer" class="btn-icon btn-external" title="Web oficial de Águilas" aria-label="Visitar web oficial de Águilas">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                </svg>
+              </a>
+            </li>
+          </menu>
+        </figcaption>
+      </figure>
+
+      <header class="card-footer">
+        <h2>Águilas</h2>
+        <span class="badge">Costa Cálida</span>
+      </header>
+    </article>
+
+    
+    <article id="card-bullas" class="card" data-municipio="bullas" tabindex="0">
+      <figure class="card-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/bullas-mobile.jpg">
+          <img src="assets/img/bullas-desktop.jpg" alt="Salto del Usero y viñedos en Bullas" loading="lazy" width="1000" height="750">
+        </picture>
+
+        <figcaption class="card-overlay">
+          <p class="overlay-desc">
+            Tierra de vinos con Denominación de Origen y hogar del paraje natural del Salto del Usero en el río Mula.
+          </p>
+          <menu class="overlay-actions">
+            <li>
+              <input type="checkbox" id="like-bullas" class="like-toggle" aria-label="Marcar Bullas como Me gusta">
+              <label for="like-bullas" class="btn-icon btn-like" title="Me gusta" data-action="like">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </label>
+            </li>
+            <li>
+              <a href="https://www.bullas.es" target="_blank" rel="noopener noreferrer" class="btn-icon btn-external" title="Web oficial de Bullas" aria-label="Visitar web oficial de Bullas">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                </svg>
+              </a>
+            </li>
+          </menu>
+        </figcaption>
+      </figure>
+
+      <header class="card-footer">
+        <h2>Bullas</h2>
+        <span class="badge">Enoturismo &amp; Río</span>
+      </header>
+    </article>
+    <article id="card-san-pedro" class="card" data-municipio="san-pedro" tabindex="0">
+      <figure class="card-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/san-pedro-mobile.jpg">
+          <img src="assets/img/san-pedro-desktop.jpg" alt="Salinas y Arenales de San Pedro del Pinatar" loading="lazy" width="1000" height="750">
+        </picture>
+
+        <figcaption class="card-overlay">
+          <p class="overlay-desc">
+            Entre el Mar Menor y el Mediterráneo, famoso por el Parque Regional de las Salinas, sus flamencos y sus baños de lodo.
+          </p>
+          <menu class="overlay-actions">
+            <li>
+              <input type="checkbox" id="like-san-pedro" class="like-toggle" aria-label="Marcar San Pedro del Pinatar como Me gusta">
+              <label for="like-san-pedro" class="btn-icon btn-like" title="Me gusta" data-action="like">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </label>
+            </li>
+            <li>
+              <a href="https://www.sanpedrodelpinatar.es" target="_blank" rel="noopener noreferrer" class="btn-icon btn-external" title="Web oficial de San Pedro del Pinatar" aria-label="Visitar web oficial de San Pedro del Pinatar">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                </svg>
+              </a>
+            </li>
+          </menu>
+        </figcaption>
+      </figure>
+
+      <header class="card-footer">
+        <h2>San Pedro del Pinatar</h2>
+        <span class="badge">Mar Menor &amp; Salinas</span>
+      </header>
+    </article>
+
+    <article id="card-moratalla" class="card" data-municipio="moratalla" tabindex="0">
+      <figure class="card-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/moratalla-mobile.jpg">
+          <img src="assets/img/moratalla-desktop.jpg" alt="Castillo fortaleza y casco histórico de Moratalla" loading="lazy" width="1000" height="750">
+        </picture>
+
+        <figcaption class="card-overlay">
+          <p class="overlay-desc">
+            Corazón montañoso del Noroeste, célebre por su castillo medieval, su arte rupestre Patrimonio de la Humanidad y sus tamboradas.
+          </p>
+          <menu class="overlay-actions">
+            <li>
+              <input type="checkbox" id="like-moratalla" class="like-toggle" aria-label="Marcar Moratalla como Me gusta">
+              <label for="like-moratalla" class="btn-icon btn-like" title="Me gusta" data-action="like">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </label>
+            </li>
+            <li>
+              <a href="https://www.ayuntamientomoratalla.net" target="_blank" rel="noopener noreferrer" class="btn-icon btn-external" title="Web oficial de Moratalla" aria-label="Visitar web oficial de Moratalla">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
+                </svg>
+              </a>
+            </li>
+          </menu>
+        </figcaption>
+      </figure>
+
+      <header class="card-footer">
+        <h2>Moratalla</h2>
+        <span class="badge">Montaña &amp; Tradición</span>
+      </header>
+    </article>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <p>&copy; 2026 MurciaGram · Comunidad Autónoma de la Región de Murcia (Práctica CSS3 - 2º DAW · mbs75)</p>
+  </footer>
+
+</body>
+</html>
