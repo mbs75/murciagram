@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | MurciaGram</title>
+  <meta name="description" content="Accede a tu cuenta de MurciaGram para gestionar tu perfil y consultar tu historial de accesos.">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="icon" type="image/png" href="../assets/img/logo-carm.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-page">
+
+  <header class="site-header">
+    <a href="../index.html" class="brand brand-link" aria-label="Volver al inicio de MurciaGram">
+      <img
+        class="brand-logo"
+        src="../assets/img/logo-carm-2.png"
+        alt="Logotipo oficial de la Región de Murcia"
+        height="48"
+      >
+      <hgroup>
+        <h1>MurciaGram</h1>
+        <p>Consejería de Turismo · Región de Murcia</p>
+      </hgroup>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="../index.html">Explorar</a></li>
+        <li><a href="login.html" aria-current="page">Iniciar sesión</a></li>
+        <li><a href="registro.html">Registrarse</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-auth">
+      <details class="user-menu" id="user-menu" data-auth-base="">
+        <summary class="btn-user" aria-label="Acceso de usuarios: iniciar sesión o registrarse">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span class="btn-user-label">Cuenta</span>
+        </summary>
+        <nav class="user-dropdown" aria-label="Opciones de cuenta">
+          <p class="user-dropdown-header">Área de usuario · MurciaGram</p>
+          <ul class="user-dropdown-list">
+            <li>
+              <a href="login.html" class="user-dropdown-link user-dropdown-link--primary" aria-current="page">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                  <polyline points="10 17 15 12 10 7"/>
+                  <line x1="15" y1="12" x2="3" y2="12"/>
+                </svg>
+                Iniciar sesión
+              </a>
+            </li>
+            <li>
+              <a href="registro.html" class="user-dropdown-link">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="8.5" cy="7" r="4"/>
+                  <line x1="20" y1="8" x2="20" y2="14"/>
+                  <line x1="23" y1="11" x2="17" y2="11"/>
+                </svg>
+                Crear cuenta
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="login-title">
+      <header class="auth-header">
+        <span class="auth-badge">Acceso de usuarios</span>
+        <h1 id="login-title" class="auth-title">Inicia sesión en MurciaGram</h1>
+        <p class="auth-subtitle">
+          Introduce tu correo electrónico y contraseña para acceder a tu perfil y a tu historial de accesos.
+        </p>
+      </header>
+
+      <!-- Contenedor global para errores de validación general y de autenticación -->
+      <div id="login-alert" class="alert" role="alert" aria-live="polite" hidden>
+        <svg class="alert-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div class="alert-content" id="login-alert-message"></div>
+      </div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <!-- Correo electrónico -->
+        <div class="form-field">
+          <label for="login-email" class="form-label">
+            Correo electrónico <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              class="form-control form-control--icon"
+              placeholder="nombre@ejemplo.es"
+              autocomplete="email"
+              required
+              aria-describedby="login-email-help login-email-error"
+            >
+          </div>
+          <p id="login-email-help" class="field-help">Usa el correo electrónico con el que te registraste.</p>
+          <p id="login-email-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-field">
+          <label for="login-password" class="form-label">
+            Contraseña <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              class="form-control form-control--icon form-control--password"
+              placeholder="Introduce tu contraseña"
+              autocomplete="current-password"
+              required
+              aria-describedby="login-password-error"
+            >
+            <button
+              type="button"
+              class="btn-toggle-password"
+              data-target="login-password"
+              aria-label="Mostrar contraseña"
+              aria-pressed="false"
+            >
+              <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="m14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <p id="login-password-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Iniciar sesión
+        </button>
+      </form>
+
+      <footer class="auth-footer">
+        <p>¿Todavía no tienes cuenta? <a href="registro.html" class="auth-link">Regístrate aquí</a></p>
+        <p><a href="../index.html" class="auth-link">Volver a la galería de municipios</a></p>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 MurciaGram · Comunidad Autónoma de la Región de Murcia (Práctica CSS3 - 2º DAW · mbs75)</p>
+  </footer>
+
+  <script type="module" src="../js/auth-pages.js"></script>
+</body>
+</html>

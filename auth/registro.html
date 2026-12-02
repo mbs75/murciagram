@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta | MurciaGram</title>
+  <meta name="description" content="Regístrate en MurciaGram, el escaparate visual oficial de la Consejería de Turismo de la Región de Murcia.">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="icon" type="image/png" href="../assets/img/logo-carm.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-page">
+
+  <header class="site-header">
+    <a href="../index.html" class="brand brand-link" aria-label="Volver al inicio de MurciaGram">
+      <img
+        class="brand-logo"
+        src="../assets/img/logo-carm-2.png"
+        alt="Logotipo oficial de la Región de Murcia"
+        height="48"
+      >
+      <hgroup>
+        <h1>MurciaGram</h1>
+        <p>Consejería de Turismo · Región de Murcia</p>
+      </hgroup>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="../index.html">Explorar</a></li>
+        <li><a href="login.html">Iniciar sesión</a></li>
+        <li><a href="registro.html" aria-current="page">Registrarse</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-auth">
+      <details class="user-menu" id="user-menu" data-auth-base="">
+        <summary class="btn-user" aria-label="Acceso de usuarios: iniciar sesión o registrarse">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span class="btn-user-label">Cuenta</span>
+        </summary>
+        <nav class="user-dropdown" aria-label="Opciones de cuenta">
+          <p class="user-dropdown-header">Área de usuario · MurciaGram</p>
+          <ul class="user-dropdown-list">
+            <li>
+              <a href="login.html" class="user-dropdown-link">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                  <polyline points="10 17 15 12 10 7"/>
+                  <line x1="15" y1="12" x2="3" y2="12"/>
+                </svg>
+                Iniciar sesión
+              </a>
+            </li>
+            <li>
+              <a href="registro.html" class="user-dropdown-link user-dropdown-link--primary" aria-current="page">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="8.5" cy="7" r="4"/>
+                  <line x1="20" y1="8" x2="20" y2="14"/>
+                  <line x1="23" y1="11" x2="17" y2="11"/>
+                </svg>
+                Crear cuenta
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card auth-card--register" aria-labelledby="register-title">
+      <header class="auth-header">
+        <span class="auth-badge">Nuevo registro</span>
+        <h1 id="register-title" class="auth-title">Crea tu cuenta en MurciaGram</h1>
+        <p class="auth-subtitle">
+          Regístrate para guardar tu perfil de viajero y consultar tu historial de accesos de forma segura.
+        </p>
+      </header>
+
+      <div id="register-alert" class="alert" role="alert" aria-live="polite" hidden>
+        <svg class="alert-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div class="alert-content" id="register-alert-message"></div>
+      </div>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <!-- Nombre y apellidos -->
+        <div class="form-field">
+          <label for="reg-fullname" class="form-label">
+            Nombre y apellidos <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <input
+              type="text"
+              id="reg-fullname"
+              name="fullname"
+              class="form-control form-control--icon"
+              placeholder="Ej. Lucía Martínez Navarro"
+              autocomplete="name"
+              required
+              aria-describedby="reg-fullname-help reg-fullname-error"
+            >
+          </div>
+          <p id="reg-fullname-help" class="field-help">Introduce tu nombre y al menos un apellido.</p>
+          <p id="reg-fullname-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Correo electrónico -->
+        <div class="form-field">
+          <label for="reg-email" class="form-label">
+            Correo electrónico <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <input
+              type="email"
+              id="reg-email"
+              name="email"
+              class="form-control form-control--icon"
+              placeholder="nombre@ejemplo.es"
+              autocomplete="email"
+              required
+              aria-describedby="reg-email-help reg-email-error"
+            >
+          </div>
+          <p id="reg-email-help" class="field-help">Será tu identificador único para iniciar sesión en MurciaGram.</p>
+          <p id="reg-email-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-field">
+          <label for="reg-password" class="form-label">
+            Contraseña <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input
+              type="password"
+              id="reg-password"
+              name="password"
+              class="form-control form-control--icon form-control--password"
+              placeholder="Mínimo 8 caracteres"
+              autocomplete="new-password"
+              required
+              aria-describedby="reg-password-help reg-password-error"
+            >
+            <button
+              type="button"
+              class="btn-toggle-password"
+              data-target="reg-password"
+              aria-label="Mostrar contraseña"
+              aria-pressed="false"
+            >
+              <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="m14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <p id="reg-password-help" class="field-help">Usa al menos 8 caracteres combinando mayúsculas, minúsculas y un número.</p>
+          <p id="reg-password-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Repetición de contraseña -->
+        <div class="form-field">
+          <label for="reg-password-confirm" class="form-label">
+            Repetir contraseña <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input
+              type="password"
+              id="reg-password-confirm"
+              name="passwordConfirm"
+              class="form-control form-control--icon form-control--password"
+              placeholder="Vuelve a escribir tu contraseña"
+              autocomplete="new-password"
+              required
+              aria-describedby="reg-password-confirm-help reg-password-confirm-error"
+            >
+            <button
+              type="button"
+              class="btn-toggle-password"
+              data-target="reg-password-confirm"
+              aria-label="Mostrar repetición de contraseña"
+              aria-pressed="false"
+            >
+              <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="m14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <p id="reg-password-confirm-help" class="field-help">Debe coincidir exactamente con la contraseña anterior.</p>
+          <p id="reg-password-confirm-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Fecha de nacimiento y campo opcional de identificación -->
+        <div class="form-row form-row--two">
+          <div class="form-field">
+            <label for="reg-birthdate" class="form-label">
+              Fecha de nacimiento <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <input
+                type="date"
+                id="reg-birthdate"
+                name="birthdate"
+                class="form-control form-control--icon"
+                autocomplete="bday"
+                required
+                aria-describedby="reg-birthdate-help reg-birthdate-error"
+              >
+            </div>
+            <p id="reg-birthdate-help" class="field-help">Debes ser mayor de 14 años para registrarte.</p>
+            <p id="reg-birthdate-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-username" class="form-label">
+              Nombre de usuario <span class="optional-tag">(Opcional)</span>
+            </label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>
+              </svg>
+              <input
+                type="text"
+                id="reg-username"
+                name="username"
+                class="form-control form-control--icon"
+                placeholder="Ej. viajero_murcia"
+                maxlength="24"
+                autocomplete="username"
+                aria-describedby="reg-username-help reg-username-error"
+              >
+            </div>
+            <p id="reg-username-help" class="field-help">Alias opcional adicional para identificarte en tu perfil.</p>
+            <p id="reg-username-error" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Dirección postal -->
+        <fieldset class="form-fieldset">
+          <legend class="form-legend">Dirección postal</legend>
+
+          <div class="form-field">
+            <label for="reg-street" class="form-label">
+              Calle y número <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <input
+                type="text"
+                id="reg-street"
+                name="street"
+                class="form-control form-control--icon"
+                placeholder="Ej. Gran Vía Escultor Salzillo, 12, 3ºB"
+                autocomplete="street-address"
+                required
+                aria-describedby="reg-street-error"
+              >
+            </div>
+            <p id="reg-street-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row form-row--city-zip">
+            <div class="form-field">
+              <label for="reg-city" class="form-label">
+                Ciudad / Municipio <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M3 21h18"/>
+                  <path d="M5 21V7l8-4v18"/>
+                  <path d="M19 21V11l-6-4"/>
+                  <path d="M9 9v.01"/>
+                  <path d="M9 12v.01"/>
+                  <path d="M9 15v.01"/>
+                  <path d="M9 18v.01"/>
+                </svg>
+                <input
+                  type="text"
+                  id="reg-city"
+                  name="city"
+                  class="form-control form-control--icon"
+                  placeholder="Ej. Murcia"
+                  autocomplete="address-level2"
+                  required
+                  aria-describedby="reg-city-error"
+                >
+              </div>
+              <p id="reg-city-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-postal-code" class="form-label">
+                Código postal <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <line x1="4" y1="9" x2="20" y2="9"/>
+                  <line x1="4" y1="15" x2="20" y2="15"/>
+                  <line x1="10" y1="3" x2="8" y2="21"/>
+                  <line x1="16" y1="3" x2="14" y2="21"/>
+                </svg>
+                <input
+                  type="text"
+                  id="reg-postal-code"
+                  name="postalCode"
+                  class="form-control form-control--icon"
+                  placeholder="30001"
+                  inputmode="numeric"
+                  maxlength="5"
+                  autocomplete="postal-code"
+                  required
+                  aria-describedby="reg-postal-code-error"
+                >
+              </div>
+              <p id="reg-postal-code-error" class="field-error" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Aviso legal RGPD y LOPDGDD -->
+        <section class="legal-notice" aria-labelledby="rgpd-title">
+          <h2 id="rgpd-title" class="legal-notice-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            Protección de datos personales (RGPD y LOPDGDD)
+          </h2>
+          <div class="legal-list">
+            <p><strong>Responsable:</strong> Consejería de Turismo · Comunidad Autónoma de la Región de Murcia (Proyecto MurciaGram).</p>
+            <p><strong>Finalidad:</strong> Gestionar el alta de tu cuenta de usuario, la autenticación segura y el registro del historial de accesos a la plataforma.</p>
+            <p><strong>Legitimación:</strong> Consentimiento explícito de la persona interesada (art. 6.1.a del Reglamento (UE) 2016/679 RGPD y Ley Orgánica 3/2018 LOPDGDD).</p>
+            <p><strong>Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición, así como retirar el consentimiento, desde tu área de perfil o contactando con el responsable del tratamiento.</p>
+          </div>
+        </section>
+
+        <!-- Casilla obligatoria de aceptación -->
+        <div class="form-field">
+          <div class="form-check">
+            <input
+              type="checkbox"
+              id="reg-privacy"
+              name="privacy"
+              class="form-check-input"
+              required
+              aria-describedby="reg-privacy-error"
+            >
+            <label for="reg-privacy" class="form-check-label">
+              He leído la información básica de protección de datos y acepto la <strong>Política de Privacidad</strong> conforme al RGPD y la LOPDGDD. <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+          </div>
+          <p id="reg-privacy-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Crear cuenta
+        </button>
+      </form>
+
+      <footer class="auth-footer">
+        <p>¿Ya tienes una cuenta en MurciaGram? <a href="login.html" class="auth-link">Inicia sesión aquí</a></p>
+        <p><a href="../index.html" class="auth-link">Volver a la galería de municipios</a></p>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 MurciaGram · Comunidad Autónoma de la Región de Murcia (Práctica CSS3 - 2º DAW · mbs75)</p>
+  </footer>
+
+  <script type="module" src="../js/auth-pages.js"></script>
+</body>
+</html>
